@@ -1,5 +1,7 @@
 # poblacion-animal
 
+Historia clínica digital para la clínica veterinaria. Hoy es un boceto navegable con datos inventados.
+
 Aplicación web hecha con React, TypeScript y Vite.
 
 ## Requisitos
@@ -22,6 +24,7 @@ La aplicación queda disponible en http://localhost:5173.
 | ----------------- | ------------------------------------------------- |
 | `npm run dev`     | Inicia el servidor de desarrollo                  |
 | `npm run build`   | Verifica los tipos y genera la versión en `dist/` |
+| `npm run build:boceto` | Genera `dist-boceto/index.html`, el boceto en un solo archivo |
 | `npm run preview` | Sirve localmente la versión generada              |
 | `npm run lint`    | Revisa el código con Oxlint                       |
 

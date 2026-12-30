@@ -14,6 +14,7 @@ Antes de cambiar la estructura del proyecto, leer [architecture.md](architecture
 npm install            # instalar dependencias
 npm run dev            # servidor de desarrollo en http://localhost:5173
 npm run build          # verificar tipos y generar dist/
+npm run build:boceto   # generar el boceto en un solo archivo, dist-boceto/index.html
 npm run lint           # revisar todo el código con Oxlint
 npx oxlint <archivo>   # revisar un solo archivo
 npx tsc -b             # verificar tipos sin generar dist/
@@ -34,6 +35,8 @@ Documentar solo lo que existe en el código, no lo planeado. Si un documento con
 
 ## Particularidades de la configuración
 
+- El repositorio es público: no subir datos reales de pacientes o responsables ni claves. Los de `src/datosDePrueba.ts` son inventados.
+- Los colores y sombras salen de los tokens de `src/index.css`, sin valores sueltos en los componentes.
 - `npm run dev` no verifica tipos: un error de TypeScript aparece recién en `npm run build` o `npx tsc -b`.
 - `verbatimModuleSyntax`: los tipos se importan con `import type`.
 - `erasableSyntaxOnly`: no se pueden usar `enum`, `namespace` con código ni propiedades declaradas en el constructor. En lugar de un `enum`, usar uniones de literales u objetos `as const`.

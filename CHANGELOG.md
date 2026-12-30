@@ -4,5 +4,9 @@ Todos los cambios del proyecto, del más reciente al más antiguo.
 
 ## 2026-12-30
 
+- Se agregó el boceto navegable de la historia clínica, con datos inventados, para validar campos y pantallas con la clínica: pacientes, ficha, atenciones, correcciones y cambio de usuario.
+- Se agregó `npm run build:boceto`, que genera el boceto en un solo archivo HTML para compartirlo sin publicarlo.
+- Se incorporaron Tailwind CSS, lucide-react y la tipografía Plus Jakarta Sans para aplicar la estética municipal. Se quitó `src/App.css`, que ya no se usa.
+- Se reemplazaron el título y el ícono de Vite.
 - Se agregaron `CLAUDE.md`, `architecture.md` y este registro, junto con la regla de documentar cada cambio en el mismo commit.
 - Se creó el proyecto con React, TypeScript y Vite, con una página inicial mínima.
