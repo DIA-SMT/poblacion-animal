@@ -65,11 +65,12 @@ La configuración de TypeScript está dividida en dos: `tsconfig.app.json` cubre
 | 2026-12-30 | Empezar sin router ni otras librerías | Agregarlas cuando una funcionalidad concreta las necesite |
 | 2026-12-30 | Estética del portal CIMBA Ciudadano   | Que se vea coherente con los sistemas municipales. No define modo oscuro |
 | 2026-12-30 | Las atenciones no se editan ni se borran | Conservar la historia: las correcciones se agregan con autor y fecha |
+| 2026-12-30 | Supabase como base de datos | Evita desarrollar un servidor propio. Todavía no está conectado |
 
 ## Sin definir
 
 - Campos definitivos de la ficha y de la atención, a validar con la clínica
-- Origen y almacenamiento de los datos
+- Estructura de las tablas y conexión con Supabase
 - Autenticación y permisos
 - Tests
 - Dónde y cómo se publica

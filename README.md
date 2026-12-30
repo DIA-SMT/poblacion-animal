@@ -18,6 +18,10 @@ npm run dev
 
 La aplicación queda disponible en http://localhost:5173.
 
+## Accesos a Supabase
+
+Los accesos no se suben al repositorio. Cada persona copia `.env.example` como `.env.local` y completa la URL y la clave publicable del proyecto de Supabase. Git ignora ese archivo. La aplicación todavía no usa estos valores.
+
 ## Comandos
 
 | Comando           | Qué hace                                          |
