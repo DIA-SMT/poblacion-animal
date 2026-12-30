@@ -24,6 +24,18 @@ Los accesos no se suben al repositorio. Cada persona copia `.env.example` como `
 
 Para crear un usuario: agregarlo en Supabase, en Authentication > Users, y después poner su nombre y `activo` en `true` en la tabla `profesionales`.
 
+## Publicar en la VPS
+
+El sitio todavía no está publicado. `deploy/publicar.sh` arma la aplicación con los valores de `.env.local` y la sube a `/var/www/historia-clinica`. En Windows se corre con Git Bash:
+
+```bash
+VPS=usuario@servidor CLAVE_SSH=~/.ssh/archivo bash deploy/publicar.sh
+```
+
+Tiene que terminar con `PUBLICADO`. La versión previa queda en `/var/www/historia-clinica.anterior`.
+
+La primera vez hay que instalar `deploy/nginx-historia-clinica.conf` como un sitio nuevo de Nginx, con su dominio, revisar con `nginx -t` antes de recargar y pedir el certificado con certbot. La VPS se comparte con otros proyectos: no tocar sus sitios ni sus carpetas. Los datos de acceso a la VPS no van en este repositorio.
+
 ## Comandos
 
 | Comando           | Qué hace                                          |

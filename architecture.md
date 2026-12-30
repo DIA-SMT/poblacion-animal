@@ -47,6 +47,7 @@ Aplicación de una sola página (SPA) que corre por completo en el navegador. Ho
 | `src/sesion.ts` | Inicio y cierre de sesión con Supabase                  |
 | `src/tipos.ts`  | Tipos de paciente, atención y corrección                |
 | `src/datosDePrueba.ts` | Datos inventados del boceto                      |
+| `deploy/` | Publicación del sitio en una VPS con Nginx                    |
 | `supabase/migrations/` | Cambios de la base de datos, en orden            |
 | `src/fechas.ts`, `src/formularios.ts` | Funciones auxiliares              |
 | `src/index.css` | Tokens de diseño y estilos globales                     |
@@ -103,4 +104,4 @@ Los accesos se leen de `.env.local` (ver [README.md](README.md)).
 - Recuperación de clave por parte del usuario
 - Cómo corregir los datos de un paciente ya cargado, por ejemplo un teléfono
 - Tests
-- Dónde y cómo se publica
+- Dominio del sitio y si la base se queda en Supabase o pasa a la VPS
