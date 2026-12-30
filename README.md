@@ -25,9 +25,8 @@ La aplicación queda disponible en http://localhost:5173.
 | `npm run preview` | Sirve localmente la versión generada              |
 | `npm run lint`    | Revisa el código con Oxlint                       |
 
-## Estructura
+## Documentación
 
-- `index.html`: página de entrada
-- `src/main.tsx`: monta la aplicación de React
-- `src/App.tsx`: componente principal
-- `public/`: archivos estáticos que se sirven tal cual
+- [architecture.md](architecture.md): cómo está armado el proyecto y qué decisiones se tomaron
+- [CHANGELOG.md](CHANGELOG.md): registro de cambios
+- [CLAUDE.md](CLAUDE.md): comandos y convenciones para trabajar con Claude Code
