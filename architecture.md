@@ -4,7 +4,7 @@ Describe cómo está armado el proyecto hoy. Se actualiza junto con cada cambio 
 
 ## Resumen
 
-Aplicación de una sola página (SPA) que corre por completo en el navegador. Hoy es un **boceto navegable** de la historia clínica veterinaria, con datos inventados, para que la clínica valide los campos y las pantallas. No tiene backend ni usuarios reales: lo que se carga queda en memoria y se pierde al cerrar o recargar la página.
+Aplicación de una sola página (SPA) que corre por completo en el navegador. Hoy es un **boceto navegable** de la historia clínica veterinaria, con datos inventados, para que la clínica valide los campos y las pantallas. Todavía no está conectado a la base de datos ni tiene usuarios reales: lo que se carga queda en memoria y se pierde al cerrar o recargar la página.
 
 ## Tecnologías
 
@@ -45,10 +45,29 @@ Aplicación de una sola página (SPA) que corre por completo en el navegador. Ho
 | `src/componentes/` | Piezas de interfaz y campos de formulario            |
 | `src/tipos.ts`  | Tipos de paciente, atención y corrección                |
 | `src/datosDePrueba.ts` | Datos inventados del boceto                      |
+| `supabase/migrations/` | Cambios de la base de datos, en orden            |
 | `src/fechas.ts`, `src/formularios.ts` | Funciones auxiliares              |
 | `src/index.css` | Tokens de diseño y estilos globales                     |
 
 La configuración de TypeScript está dividida en dos: `tsconfig.app.json` cubre `src/`, que corre en el navegador, y `tsconfig.node.json` cubre `vite.config.ts`, que corre en Node. `tsconfig.json` solo referencia a ambas.
+
+## Base de datos
+
+El proyecto `poblacion-animal` de Supabase (PostgreSQL) tiene las tablas creadas, pero la aplicación todavía no se conecta: sigue usando los datos inventados en memoria. La estructura está en `supabase/migrations/`.
+
+| Tabla | Contenido |
+| --- | --- |
+| `profesionales` | Un registro por usuario de Supabase, con su nombre y si está activo |
+| `pacientes` | Ficha del animal y datos del responsable |
+| `atenciones` | Consultas, cirugías y controles de cada paciente |
+| `correcciones` | Textos que se suman a una atención guardada |
+
+Permisos, aplicados por la base con seguridad por fila (RLS):
+
+- Al crear un usuario se crea su profesional **inactivo**. No ve ni carga nada hasta que alguien pone `activo` en `true` desde el panel de Supabase.
+- Un profesional activo ve todo y puede agregar pacientes, atenciones y correcciones. No puede modificar ni borrar.
+- El autor y la fecha los completa la base. La aplicación no puede enviarlos.
+- Sin iniciar sesión no se accede a ninguna tabla.
 
 ## Build
 
@@ -70,7 +89,7 @@ La configuración de TypeScript está dividida en dos: `tsconfig.app.json` cubre
 ## Sin definir
 
 - Campos definitivos de la ficha y de la atención, a validar con la clínica
-- Estructura de las tablas y conexión con Supabase
-- Autenticación y permisos
+- Conexión de la aplicación con Supabase e inicio de sesión
+- Cómo corregir los datos de un paciente ya cargado, por ejemplo un teléfono
 - Tests
 - Dónde y cómo se publica

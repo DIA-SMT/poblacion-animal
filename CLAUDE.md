@@ -36,6 +36,7 @@ Documentar solo lo que existe en el código, no lo planeado. Si un documento con
 ## Particularidades de la configuración
 
 - El repositorio es público: no subir datos reales de pacientes o responsables ni claves. Los de `src/datosDePrueba.ts` son inventados.
+- Los cambios de la base van siempre como migración en `supabase/migrations/`, con la misma versión que registra Supabase.
 - Los colores y sombras salen de los tokens de `src/index.css`, sin valores sueltos en los componentes.
 - `npm run dev` no verifica tipos: un error de TypeScript aparece recién en `npm run build` o `npx tsc -b`.
 - `verbatimModuleSyntax`: los tipos se importan con `import type`.

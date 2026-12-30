@@ -4,6 +4,7 @@ Todos los cambios del proyecto, del más reciente al más antiguo.
 
 ## 2026-12-30
 
+- Se crearon en Supabase las tablas de profesionales, pacientes, atenciones y correcciones, con sus permisos. La aplicación todavía no las usa.
 - Se agregó `.env.example` y Git ahora ignora los archivos `.env`, para configurar los accesos a Supabase sin subirlos al repositorio.
 - Se agregó el boceto navegable de la historia clínica, con datos inventados, para validar campos y pantallas con la clínica: pacientes, ficha, atenciones, correcciones y cambio de usuario.
 - Se agregó `npm run build:boceto`, que genera el boceto en un solo archivo HTML para compartirlo sin publicarlo.
