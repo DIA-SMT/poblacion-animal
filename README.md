@@ -20,7 +20,9 @@ La aplicación queda disponible en http://localhost:5173.
 
 ## Accesos a Supabase
 
-Los accesos no se suben al repositorio. Cada persona copia `.env.example` como `.env.local` y completa la URL y la clave publicable del proyecto de Supabase. Git ignora ese archivo. La aplicación todavía no usa estos valores.
+Los accesos no se suben al repositorio. Cada persona copia `.env.example` como `.env.local` y completa la URL y la clave publicable del proyecto de Supabase. Git ignora ese archivo. Sin esos valores, la aplicación muestra un aviso y no deja entrar.
+
+Para crear un usuario: agregarlo en Supabase, en Authentication > Users, y después poner su nombre y `activo` en `true` en la tabla `profesionales`.
 
 ## Comandos
 

@@ -8,7 +8,7 @@ export function Bloqueo({
 }: {
   profesionales: Profesional[]
   hayBorrador: boolean
-  onEntrar: (id: string) => void
+  onEntrar: (profesional: Profesional) => void
 }) {
   return (
     <main className="on-dark grid min-h-dvh place-items-center bg-institucional p-4 text-white">
@@ -21,7 +21,7 @@ export function Bloqueo({
             <li key={profesional.id}>
               <button
                 type="button"
-                onClick={() => onEntrar(profesional.id)}
+                onClick={() => onEntrar(profesional)}
                 className="flex min-h-16 w-full cursor-pointer items-center justify-between rounded-2xl bg-white px-5 text-lg font-bold text-ink transition hover:bg-tono-azul"
               >
                 {profesional.nombre}

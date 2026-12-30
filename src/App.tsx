@@ -1,31 +1,45 @@
 import { FlaskConical, LockKeyhole } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { atencionesIniciales, pacientesIniciales, profesionales } from './datosDePrueba.ts'
 import { Bloqueo } from './pantallas/Bloqueo.tsx'
 import { Ficha } from './pantallas/Ficha.tsx'
+import { Ingreso } from './pantallas/Ingreso.tsx'
 import { NuevaAtencion } from './pantallas/NuevaAtencion.tsx'
 import { NuevoPaciente } from './pantallas/NuevoPaciente.tsx'
 import { Pacientes } from './pantallas/Pacientes.tsx'
+import { cerrarSesion, esBoceto } from './sesion.ts'
+import type { Profesional } from './tipos.ts'
 
 const MINUTOS_PARA_BLOQUEAR = 5
 
 type Vista = { pantalla: 'pacientes' | 'nuevoPaciente' } | { pantalla: 'ficha' | 'nuevaAtencion'; pacienteId: string }
 
-const nombreDe = (id: string) => profesionales.find((profesional) => profesional.id === id)?.nombre ?? 'Sin dato'
-
 function App() {
-  const [usuarioId, setUsuarioId] = useState('')
-  const [bloqueado, setBloqueado] = useState(true)
+  const [usuario, setUsuario] = useState<Profesional>()
+  // Quienes ya entraron en esta pestaña, para mostrar su nombre en lo que cargaron.
+  const [conocidos, setConocidos] = useState(profesionales)
+  const bloqueado = usuario === undefined
   const [vista, setVista] = useState<Vista>({ pantalla: 'pacientes' })
   const [pacientes, setPacientes] = useState(pacientesIniciales)
   const [atenciones, setAtenciones] = useState(atencionesIniciales)
+
+  const entrar = (profesional: Profesional) => {
+    setConocidos((antes) => [...antes.filter(({ id }) => id !== profesional.id), profesional])
+    setUsuario(profesional)
+  }
+
+  const bloquear = useCallback(() => {
+    // Primero se tapa la pantalla: no hay que esperar a que responda Supabase.
+    setUsuario(undefined)
+    if (!esBoceto) cerrarSesion().catch(() => undefined)
+  }, [])
 
   useEffect(() => {
     if (bloqueado) return
     let espera = 0
     const reiniciar = () => {
       window.clearTimeout(espera)
-      espera = window.setTimeout(() => setBloqueado(true), MINUTOS_PARA_BLOQUEAR * 60_000)
+      espera = window.setTimeout(bloquear, MINUTOS_PARA_BLOQUEAR * 60_000)
     }
     const eventos = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchmove'] as const
     reiniciar()
@@ -34,7 +48,7 @@ function App() {
       window.clearTimeout(espera)
       for (const evento of eventos) window.removeEventListener(evento, reiniciar)
     }
-  }, [bloqueado])
+  }, [bloqueado, bloquear])
 
   const ir = (nueva: Vista) => {
     setVista(nueva)
@@ -45,25 +59,23 @@ function App() {
     atenciones.filter((atencion) => atencion.pacienteId === pacienteId).sort((a, b) => b.fecha.getTime() - a.fecha.getTime())
 
   const paciente = 'pacienteId' in vista ? pacientes.find(({ id }) => id === vista.pacienteId) : undefined
-  const firma = nombreDe(usuarioId)
+  const nombreDe = (id: string) => conocidos.find((profesional) => profesional.id === id)?.nombre ?? 'Sin dato'
+  const firma = usuario?.nombre ?? ''
+  const hayBorrador = vista.pantalla === 'nuevaAtencion' || vista.pantalla === 'nuevoPaciente'
 
   return (
     <>
-      {bloqueado && (
-        <Bloqueo
-          profesionales={profesionales}
-          hayBorrador={vista.pantalla === 'nuevaAtencion' || vista.pantalla === 'nuevoPaciente'}
-          onEntrar={(id) => {
-            setUsuarioId(id)
-            setBloqueado(false)
-          }}
-        />
-      )}
+      {bloqueado &&
+        (esBoceto ? (
+          <Bloqueo profesionales={profesionales} hayBorrador={hayBorrador} onEntrar={entrar} />
+        ) : (
+          <Ingreso hayBorrador={hayBorrador} recuperar={conocidos === profesionales} onEntrar={entrar} />
+        ))}
       {/* Se oculta en lugar de desmontarse para no perder lo que se estaba escribiendo. */}
       <div hidden={bloqueado}>
         <p className="flex items-center justify-center gap-2 bg-amarillo px-4 py-2 text-center text-sm font-semibold">
           <FlaskConical className="size-4 shrink-0" aria-hidden />
-          Boceto con datos inventados. Lo que cargues se borra al cerrar la página.
+          {esBoceto ? 'Boceto con datos inventados.' : 'Sistema en desarrollo, con pacientes inventados.'} Lo que cargues se borra al cerrar la página.
         </p>
         <header className="border-b border-line bg-white">
           <div className="mx-auto flex min-h-[72px] max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
@@ -75,7 +87,7 @@ function App() {
               <span className="text-sm font-semibold">{firma}</span>
               <button
                 type="button"
-                onClick={() => setBloqueado(true)}
+                onClick={bloquear}
                 className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-4 text-sm font-bold hover:border-primary/40"
               >
                 <LockKeyhole className="size-4 text-primary" aria-hidden /> Cambiar usuario
@@ -116,7 +128,7 @@ function App() {
                     atencion.id === atencionId
                       ? {
                           ...atencion,
-                          correcciones: [...atencion.correcciones, { fecha: new Date(), profesionalId: usuarioId, texto }],
+                          correcciones: [...atencion.correcciones, { fecha: new Date(), profesionalId: usuario!.id, texto }],
                         }
                       : atencion,
                   ),
@@ -138,7 +150,7 @@ function App() {
                     id: `a${atenciones.length + 1}`,
                     pacienteId: paciente.id,
                     fecha: new Date(),
-                    profesionalId: usuarioId,
+                    profesionalId: usuario!.id,
                     correcciones: [],
                   },
                 ])

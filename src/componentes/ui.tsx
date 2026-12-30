@@ -44,19 +44,22 @@ const variantes = {
 export function Boton({
   variante = 'neutro',
   tipo = 'button',
+  deshabilitado,
   onClick,
   children,
 }: {
   variante?: keyof typeof variantes
   tipo?: 'button' | 'submit'
+  deshabilitado?: boolean
   onClick?: () => void
   children: ReactNode
 }) {
   return (
     <button
       type={tipo}
+      disabled={deshabilitado}
       onClick={onClick}
-      className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full font-bold transition ${variantes[variante]}`}
+      className={`inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full font-bold transition disabled:cursor-wait disabled:opacity-60 ${variantes[variante]}`}
     >
       {children}
     </button>
